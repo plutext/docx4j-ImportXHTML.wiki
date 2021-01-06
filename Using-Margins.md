@@ -1,10 +1,12 @@
-Margins do not work on all elements and on all nestings.
-Margins work best on divs.
+Margins do not work on all elements and all nestings.
 
-For example to separate two tables vertically, put a div with `margin-bottom` **between** the tables:
+- margin-bottom works on divs
+- maring-left woks on divs, tables
+
+To separate two tables vertically, put a div with `margin-bottom` **between** the tables:
 
 ```
-    <table style="margin-bottom: 50mm;">
+    <table style="margin-left: 30mm;">
         <tbody>
             <tr>
                 <td>Table1Cell1</td>
@@ -27,4 +29,4 @@ For example to separate two tables vertically, put a div with `margin-bottom` **
         </tbody>
     </table>
 ```
-In contrast, putting the table inside the div-with-maring will not work. Similarly, setting the margin-bottom on the first table will not work.
+In contrast, putting the first table inside the div-with-maring will not work. Similarly, setting the margin-bottom on the first table will not work.
