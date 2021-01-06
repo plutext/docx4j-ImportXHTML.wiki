@@ -1,6 +1,71 @@
 # Margins
 See [using margins](https://github.com/plutext/docx4j-ImportXHTML/wiki/Using-Margins)
 
+# Width and Height
+
+Use `width` and `height` on row or cell.
+
+For width, you can also use col-element inside colgroup.
+
+Example:
+```
+    <table style="text-align: center;">
+        <tr style="height: 20mm;">
+            <td style="width: 60mm">
+                1
+            </td>
+            <td>
+                2
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 40mm;">
+                3
+            </td>
+            <td style="width: 20mm">
+                4
+            </td>
+        </tr>
+    </table>
+
+    <table>
+        <colgroup>
+            <col style="width: 6cm;" />
+            <col style="width: 3cm;" />
+            <col style="width: 3cm;" />
+            <col style="width: 1cm;" />
+        </colgroup>
+        <tr>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+        </tr>
+    </table>
+```
+
+# Text Alignment
+For vertical alignment, use `vertical-align`.
+
+For horizontal alignment, use `text-align`.
+
+Example:
+```
+    <table style="text-align: center;">
+        <tr style="height: 30mm;">
+            <td style="vertical-align: top; width: 60mm">
+                Top
+            </td>
+            <td style="vertical-align: center;">
+                Center
+            </td>
+            <td style="vertical-align: bottom;">
+                Bottom
+            </td>
+        </tr>
+    </table>
+```
+
 # Borders
 
 Borders can be set for cells in a table.
@@ -33,14 +98,13 @@ Example:
 ```
 Note that, to hide the border between cells, **both** cells must hide them at the corresponding side.
 
-# Column Width, Column Merge
+# Merge Columns
 
-Setting column width is supported using colgroup-element.
-Furthermore, columns can be merged using colspan-attribute.
+Columns can be merged using colspan-attribute.
 
 Example: 
 ```
-    <table style="text-align: center;">
+    <table>
         <colgroup>
             <col style="width: 6cm;" />
             <col style="width: 3cm;" />
