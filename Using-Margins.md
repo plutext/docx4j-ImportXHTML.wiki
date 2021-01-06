@@ -38,6 +38,6 @@ To separate two tables vertically, put a div with `margin-bottom` **between** th
 It works when wrapping the img-element inside a div:
 ```
     <div style="margin-bottom: 50mm; margin-left: 35mm;">
-        <img src="<%= logoPath %>" alt="image"/>
+        <img src="theImage.png" alt="image"/>
     </div>
 ```
