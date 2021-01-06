@@ -3,6 +3,9 @@ Margins do not work on all elements and all nestings.
 - margin-bottom works on divs
 - maring-left woks on divs, tables
 
+# Margins on Tables
+
+You can use `margin-left` on tables.
 To separate two tables vertically, put a div with `margin-bottom` **between** the tables:
 
 ```
@@ -29,4 +32,12 @@ To separate two tables vertically, put a div with `margin-bottom` **between** th
         </tbody>
     </table>
 ```
-In contrast, putting the first table inside the div-with-maring will not work. Similarly, setting the margin-bottom on the first table will not work.
+
+# Margins on Images
+
+It works when wrapping the img-element inside a div:
+```
+    <div style="margin-bottom: 50mm; margin-left: 35mm;">
+        <img src="<%= logoPath %>" alt="image"/>
+    </div>
+```
