@@ -5,7 +5,9 @@ Margins do not work on all elements and all nestings.
 
 # Margins on Tables
 
-You can use `margin-left` on tables.
+You can use `margin-left` on tables directly: `<table style="margin-left: 30mm;">...</table>`.<br/>
+But it might **not** work when the table is inside a div with margin-left: `<div style="margin-left: 30mm;"><table>...</table></div>`.
+
 To separate two tables vertically, put a div with `margin-bottom` **between** the tables:
 
 ```
