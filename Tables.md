@@ -130,7 +130,7 @@ Example:
 Nesting tables is supported. Example:
 
 ```
-<table style="text-align: center;">
+    <table style="text-align: center;">
         <colgroup>
             <col style="width: 6cm;" />
             <col style="width: 3cm;" />
@@ -138,28 +138,8 @@ Nesting tables is supported. Example:
             <col style="width: 1cm;" />
         </colgroup>
         <tr>
-            <td>
-                <table>
-                    <tr>
-                        <td>1</td>
-                        <td>2</td>
-                        <td>3</td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">1+2</td>
-                        <td>3</td>
-                        <td>4</td>
-                    </tr>
-                </table>
-            </td>
-            <td>2</td>
-            <td>3</td>
-            <td>4</td>
-        </tr>
-        <tr>
             <td colspan="2">
-                <table style="text-align: left;">
+                <table style="text-align: left; margin-left: 20mm;">
                     <colgroup>
                         <col style="width: 2cm;" />
                         <col style="width: 2cm;" />
@@ -172,7 +152,9 @@ Nesting tables is supported. Example:
                         <td>4</td>
                     </tr>
                     <tr>
-                        <td colspan="2">1+2</td>
+                        <td colspan="2">
+                        1+2
+                        </td>
                         <td>3</td>
                         <td>4</td>
                     </tr>
