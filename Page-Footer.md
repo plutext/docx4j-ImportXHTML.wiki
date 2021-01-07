@@ -74,9 +74,7 @@ public class ExportDocxWithFooter
         totalPageCount.setInstr("NUMPAGES  \\* Arabic  \\* MERGEFORMAT");
 
         // Create paragraph and add a run for left / right / center.
-        // Thereby, the ParagraphProperties specify where right and center text will be positioned
         P p = factory.createP();
-        p.setPPr(createFtrParagraphProperties());
 
         // Left
         R rLeft = factory.createR();
@@ -85,7 +83,7 @@ public class ExportDocxWithFooter
 
         // Center (the spaces in the strings are non-breaking-space)
         R rCenter = factory.createR();
-        rCenter.getContent().add(factory.createRTab());
+        rCenter.getContent().add(createRPTab(STPTabAlignment.CENTER, STPTabRelativeTo.MARGIN, STPTabLeader.NONE));
         rCenter.getContent().add(createText("Page "));
         rCenter.getContent().add(factory.createPFldSimple(currentPageNumber));
         rCenter.getContent().add(createText(" of "));
@@ -94,7 +92,7 @@ public class ExportDocxWithFooter
 
         // Right
         R rRight = factory.createR();
-        rRight.getContent().add(factory.createRTab());
+        rRight.getContent().add(createRPTab(STPTabAlignment.RIGHT, STPTabRelativeTo.MARGIN, STPTabLeader.NONE));
         rRight.getContent().add(createText("Right footer text"));
         p.getContent().add(rRight);
 
@@ -122,23 +120,13 @@ public class ExportDocxWithFooter
         return t;
     }
 
-    private static PPr createFtrParagraphProperties()
+    public static R.Ptab createRPTab(STPTabAlignment alignment, STPTabRelativeTo relativeTo, STPTabLeader leader)
     {
-        PPr pPr = factory.createPPr();
-        Tabs tabs = new Tabs();
-        // Values for A4 page size in portrait orientation
-        tabs.getTab().add(createTabStop(STTabJc.CENTER, new BigInteger("4536")));
-        tabs.getTab().add(createTabStop(STTabJc.RIGHT, new BigInteger("9072")));
-        pPr.setTabs(tabs);
-        return pPr;
-    }
-
-    private static CTTabStop createTabStop(STTabJc val, BigInteger pos)
-    {
-        CTTabStop tabStop = new CTTabStop();
-        tabStop.setVal(val);
-        tabStop.setPos(pos);
-        return tabStop;
+        R.Ptab tab = new R.Ptab();
+        tab.setAlignment(alignment);
+        tab.setRelativeTo(relativeTo);
+        tab.setLeader(leader);
+        return tab;
     }
 }
 ```
